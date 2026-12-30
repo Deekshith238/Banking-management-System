@@ -13,6 +13,7 @@ BankingManagementSystem/
 │   └── com/
 │       └── bank/
 │           ├── Main.java               # Application Entry Point & Console UI
+│           ├── WebServer.java          # Built-in HTTP Server & REST JSON API
 │           │
 │           ├── model/                  # Data Entities (Encapsulated POJOs)
 │           │   ├── Customer.java
@@ -42,7 +43,13 @@ BankingManagementSystem/
 ├── database/
 │   └── schema.sql                      # Database Schema & Initial Data
 │
-├── run.bat                             # 1-Click Build & Run Script for Windows
+├── web/                                # Modern Responsive Web Frontend
+│   ├── index.html                      # Single-page app layout
+│   ├── styles.css                      # Design system & responsive styles
+│   └── app.js                          # Frontend state & REST API client
+│
+├── run_web.bat                         # 1-Click Build & Launch Web Frontend
+├── run.bat                             # 1-Click Build & Run Console App
 └── README.md                           # Documentation & Interview Guide
 ```
 
@@ -50,14 +57,21 @@ BankingManagementSystem/
 
 ## 🚀 2. How to Run the Project
 
-### Option A: Using `run.bat` (Recommended)
+### Option A: Web Frontend (Recommended)
+Double click `run_web.bat` or in terminal run:
+```cmd
+.\run_web.bat
+```
+Then open **http://localhost:8080** in your browser. Both the Web Frontend and Console App share the exact same live H2 database.
+
+### Option B: Console App (`run.bat`)
 Double click `run.bat` or in terminal run:
 ```cmd
 .\run.bat
 ```
 
-### Option B: In VS Code
-1. Open `src/com/bank/Main.java`.
+### Option C: In VS Code
+1. Open `src/com/bank/Main.java` (console) or `src/com/bank/WebServer.java` (web UI).
 2. Press **F5** or click the **▷ Run** button.
 
 ---

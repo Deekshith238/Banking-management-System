@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexBank — Banking Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Boot Loader -->
+  <div id="boot-loader" class="boot-loader">
+    <div class="boot-spinner"></div>
+    <p>Connecting to ApexBank...</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- AUTH VIEW                                                             -->
+  <!-- ===================================================================== -->
+  <div id="auth-view" class="auth-view hidden">
+    <aside class="auth-hero">
+      <div class="auth-hero-inner">
+        <div class="brand-lockup">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M3 10h18"></path>
+              <path d="M5 6l7-3 7 3"></path>
+              <path d="M4 10v11"></path>
+              <path d="M20 10v11"></path>
+              <path d="M8 14v3"></path>
+              <path d="M12 14v3"></path>
+              <path d="M16 14v3"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">ApexBank</span>
+            <span class="brand-sub">Digital Core Banking</span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h1>Modern banking,<br />built on rock-solid Java.</h1>
+          <p>Manage multiple accounts, execute atomic fund transfers, and inspect real-time transaction ledgers with your embedded H2 database.</p>
+        </div>
+
+        <!-- Visual Bank Card Preview -->
+        <div class="hero-card-stack">
+          <div class="preview-card preview-card-back"></div>
+          <div class="preview-card preview-card-front">
+            <div class="preview-card-top">
+              <span class="preview-chip"></span>
+              <span class="preview-badge">SAVINGS</span>
+            </div>
+            <div class="preview-balance-label">Available Balance</div>
+            <div class="preview-balance">₹5,000.00</div>
+            <div class="preview-card-bottom">
+              <div>
+                <span class="preview-meta-label">Account Number</span>
+                <span class="preview-meta-value">•••• 100001</span>
+              </div>
+              <div>
+                <span class="preview-meta-label">Holder</span>
+                <span class="preview-meta-value">Rahul Sharma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="hero-features">
+          <li>
+            <span class="feature-dot"></span>
+            ACID-safe deposits, withdrawals &amp; transfers
+          </li>
+          <li>
+            <span class="feature-dot"></span>
+            Instant multi-account creation (Savings, Current, Salary)
+          </li>
+          <li>
+            <span class="feature-dot"></span>
+            Dedicated admin console with global audit ledger
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <div class="brand-mark brand-mark-dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M3 10h18"></path>
+              <path d="M5 6l7-3 7 3"></path>
+              <path d="M4 10v11"></path>
+              <path d="M20 10v11"></path>
+            </svg>
+          </div>
+          <span class="brand-name-dark">ApexBank</span>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-auth-tab="customer-login" role="tab">Customer</button>
+          <button class="auth-tab" data-auth-tab="register" role="tab">Register</button>
+          <button class="auth-tab" data-auth-tab="admin-login" role="tab">Admin</button>
+        </div>
+
+        <div id="auth-alert" class="alert hidden"></div>
+
+        <!-- Customer Login Form -->
+        <form id="form-customer-login" class="auth-form" autocomplete="on">
+          <h2>Welcome back</h2>
+          <p class="form-subtitle">Sign in to access your accounts and transactions.</p>
+
+          <div class="field">
+            <label for="cust-email">Email address</label>
+            <input type="email" id="cust-email" placeholder="rahul@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="cust-password">Password</label>
+            <div class="input-with-action">
+              <input type="password" id="cust-password" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pw" data-target="cust-password" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign in as Customer</button>
+
+          <div class="demo-box">
+            <span class="demo-label">Demo Customer</span>
+            <button type="button" class="demo-fill-btn" id="fill-demo-customer">
+              <span>rahul@example.com · pass123</span>
+              <strong>Use</strong>
+            </button>
+          </div>
+        </form>
+
+        <!-- Customer Registration Form -->
+        <form id="form-register" class="auth-form hidden" autocomplete="on">
+          <h2>Create an account</h2>
+          <p class="form-subtitle">Register as a new ApexBank customer in seconds.</p>
+
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <input type="text" id="reg-name" placeholder="Priya Patel" required />
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Email address</label>
+            <input type="email" id="reg-email" placeholder="priya@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="reg-phone">Phone number</label>
+            <input type="tel" id="reg-phone" placeholder="9876543210" required />
+          </div>
+
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <div class="input-with-action">
+              <input type="password" id="reg-password" placeholder="Minimum 4 characters" minlength="4" required />
+              <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Customer Account</button>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form id="form-admin-login" class="auth-form hidden" autocomplete="on">
+          <h2>Administrator portal</h2>
+          <p class="form-subtitle">Sign in to view all customers, accounts, and global logs.</p>
+
+          <div class="field">
+            <label for="admin-username">Admin username</label>
+            <input type="text" id="admin-username" placeholder="admin" required />
+          </div>
+
+          <div class="field">
+            <label for="admin-password">Password</label>
+            <div class="input-with-action">
+              <input type="password" id="admin-password" placeholder="Enter admin password" required />
+              <button type="button" class="toggle-pw" data-target="admin-password" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-block">Sign in as Admin</button>
+
+          <div class="demo-box">
+            <span class="demo-label">Demo Admin</span>
+            <button type="button" class="demo-fill-btn" id="fill-demo-admin">
+              <span>admin · admin123</span>
+              <strong>Use</strong>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APP SHELL (CUSTOMER & ADMIN DASHBOARDS)                               -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-lockup compact">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M3 10h18"></path>
+              <path d="M5 6l7-3 7 3"></path>
+              <path d="M4 10v11"></path>
+              <path d="M20 10v11"></path>
+              <path d="M8 14v3"></path>
+              <path d="M12 14v3"></path>
+              <path d="M16 14v3"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">ApexBank</span>
+            <span id="sidebar-role-badge" class="brand-sub">Personal</span>
+          </div>
+        </div>
+        <button id="sidebar-close" class="icon-btn sidebar-close-btn" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-avatar" class="user-avatar">RS</div>
+          <div class="user-meta">
+            <strong id="user-display-name">User</strong>
+            <span id="user-display-sub">email@example.com</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Your live banking summary</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="db-pill" title="Connected to embedded H2 database">
+            <span class="db-dot"></span>
+            <span>Live H2 Ledger</span>
+          </div>
+          <button id="refresh-btn" class="btn btn-ghost btn-sm" title="Refresh data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span class="hide-xs">Refresh</span>
+          </button>
+          <button id="topbar-primary-btn" class="btn btn-primary btn-sm hidden">+ Open Account</button>
+        </div>
+      </header>
+
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: OPEN NEW ACCOUNT                                               -->
+  <!-- ===================================================================== -->
+  <div id="open-account-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-open-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-open-title">Open New Bank Account</h3>
+          <p class="form-subtitle">A unique account number is generated instantly.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close-modal="open-account-modal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-open-account" class="modal-body">
+        <div class="field">
+          <label>Account Type</label>
+          <div class="type-selector">
+            <label class="type-option">
+              <input type="radio" name="accountType" value="SAVINGS" checked />
+              <div class="type-option-card">
+                <strong>Savings</strong>
+                <span>Daily banking &amp; interest</span>
+              </div>
+            </label>
+            <label class="type-option">
+              <input type="radio" name="accountType" value="CURRENT" />
+              <div class="type-option-card">
+                <strong>Current</strong>
+                <span>Business &amp; high volume</span>
+              </div>
+            </label>
+            <label class="type-option">
+              <input type="radio" name="accountType" value="SALARY" />
+              <div class="type-option-card">
+                <strong>Salary</strong>
+                <span>Zero-balance payroll</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="open-initial-deposit">Initial Deposit (₹)</label>
+          <input type="number" id="open-initial-deposit" step="0.01" min="0" value="0" placeholder="0.00" />
+          <div class="chip-row">
+            <button type="button" class="amount-chip" data-fill-input="open-initial-deposit" data-amount="0">₹0</button>
+            <button type="button" class="amount-chip" data-fill-input="open-initial-deposit" data-amount="1000">₹1,000</button>
+            <button type="button" class="amount-chip" data-fill-input="open-initial-deposit" data-amount="5000">₹5,000</button>
+            <button type="button" class="amount-chip" data-fill-input="open-initial-deposit" data-amount="10000">₹10,000</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="open-account-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

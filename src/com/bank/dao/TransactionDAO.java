@@ -25,7 +25,7 @@ public class TransactionDAO {
     public List<Transaction> getTransactionsByAccountId(int accountId) {
         List<Transaction> list = new ArrayList<>();
         String sql = "SELECT transaction_id, account_id, transaction_type, amount, transaction_date " +
-                     "FROM transactions WHERE account_id = ? ORDER BY transaction_date DESC";
+                     "FROM transactions WHERE account_id = ? ORDER BY transaction_date DESC, transaction_id DESC";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -52,7 +52,7 @@ public class TransactionDAO {
     public List<Transaction> getAllTransactions() {
         List<Transaction> list = new ArrayList<>();
         String sql = "SELECT transaction_id, account_id, transaction_type, amount, transaction_date " +
-                     "FROM transactions ORDER BY transaction_date DESC";
+                     "FROM transactions ORDER BY transaction_date DESC, transaction_id DESC";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
